@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE — Train Like Fire</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300;1,700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f2ede8;
+    --red: #e63022;
+    --red-dark: #9e1f15;
+    --gray: #1c1c1c;
+    --gray-mid: #3a3a3a;
+    --accent: #ff4d3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3rem;
+    mix-blend-mode: difference;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: .12em;
+    color: var(--white);
+  }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    opacity: .7;
+    transition: opacity .2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 6rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: .92;
+    letter-spacing: .04em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--red);
+  }
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    opacity: .65;
+    max-width: 360px;
+  }
+  .hero-cta {
+    margin-top: 2.8rem;
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    padding: .9rem 2.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .25s, transform .2s;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-main {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(30%) contrast(1.08);
+    display: block;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--black) 0%, transparent 35%),
+                linear-gradient(to top, var(--black) 0%, transparent 40%);
+  }
+  .hero-stat-strip {
+    position: absolute;
+    bottom: 2.5rem; right: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    text-align: right;
+  }
+  .stat {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--white);
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    opacity: .5;
+  }
+  .hero-number {
+    position: absolute;
+    top: 50%;
+    left: -1.5rem;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18rem;
+    color: var(--red);
+    opacity: .07;
+    z-index: 0;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--red);
+    padding: .7rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker {
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+  }
+  .ticker span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: .18em;
+    color: var(--white);
+    margin: 0 2.5rem;
+  }
+  .ticker span::after {
+    content: '◆';
+    margin-left: 2.5rem;
+    opacity: .6;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .78rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    min-height: 80vh;
+  }
+  .about-images {
+    position: relative;
+    overflow: hidden;
+    background: var(--gray);
+  }
+  .about-img-bg {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: grayscale(100%) contrast(1.1);
+  }
+  .about-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 50%, var(--black) 100%);
+  }
+  .about-float {
+    position: absolute;
+    bottom: 3rem; left: 3rem;
+    width: 180px; height: 220px;
+    object-fit: cover;
+    object-position: center top;
+    border: 3px solid var(--red);
+    filter: grayscale(30%);
+    animation: floatImg 5s ease-in-out infinite;
+  }
+  @keyframes floatImg {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .about-content {
+    padding: 7rem 5rem 7rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .about-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 5vw, 5.5rem);
+    line-height: .95;
+    letter-spacing: .03em;
+  }
+  .about-title em { color: var(--red); font-style: normal; }
+  .about-body {
+    margin-top: 2rem;
+    font-size: 1rem;
+    line-height: 1.75;
+    opacity: .65;
+    max-width: 480px;
+  }
+  .about-pillars {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 2rem;
+  }
+  .pillar {
+    border-left: 2px solid var(--red);
+    padding-left: 1rem;
+  }
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--red);
+    line-height: 1;
+  }
+  .pillar-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    opacity: .6;
+  }
+
+  /* ── PROGRAMS ── */
+  .programs {
+    padding: 7rem 5rem;
+  }
+  .programs-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+  }
+  .programs-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: .95;
+  }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--gray-mid);
+  }
+  .program-card {
+    background: var(--gray);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background .3s;
+    cursor: pointer;
+  }
+  .program-card:hover { background: #232323; }
+  .program-card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+  .program-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    opacity: .08;
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .program-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .program-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: .04em;
+    margin-bottom: .5rem;
+  }
+  .program-desc {
+    font-size: .9rem;
+    line-height: 1.6;
+    opacity: .55;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: .3rem .8rem;
+  }
+  .card-arrow {
+    position: absolute;
+    bottom: 2rem; right: 2rem;
+    font-size: 1.3rem;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all .3s;
+    color: var(--red);
+  }
+
+  /* ── GALLERY ── */
+  .gallery {
+    padding: 7rem 5rem;
+    background: var(--black);
+  }
+  .gallery-header { margin-bottom: 3rem; }
+  .gallery-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: .95;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 280px;
+    gap: 6px;
+  }
+  .g-item {
+    overflow: hidden;
+    position: relative;
+    background: var(--gray);
+  }
+  .g-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+    transition: transform .5s ease, filter .4s;
+  }
+  .g-item:hover img { transform: scale(1.04); filter: grayscale(0%) contrast(1.08); }
+  .g-item.tall { grid-row: span 2; }
+  .g-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1rem 1.2rem .8rem;
+    background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 100%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .g-item:hover .g-label { opacity: 1; }
+
+  /* Placeholder colored blocks for extra gallery cells */
+  .g-placeholder {
+    background: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: .12em;
+    opacity: .3;
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    padding: 7rem 10rem;
+    text-align: center;
+    background: var(--gray);
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-bg {
+    position: absolute;
+    inset: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22rem;
+    opacity: .03;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--red);
+    pointer-events: none;
+    letter-spacing: -.05em;
+  }
+  .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    color: var(--red);
+    line-height: .5;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .quote-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.3;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .quote-author {
+    margin-top: 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    opacity: .45;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5rem;
+    background: var(--black);
+    border-top: 1px solid var(--gray-mid);
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: .92;
+    letter-spacing: .04em;
+  }
+  .cta-title em { color: var(--red); font-style: normal; }
+  .cta-body { font-size: 1rem; line-height: 1.75; opacity: .6; margin-bottom: 2.2rem; }
+  .cta-btn {
+    display: inline-block;
+    border: 1.5px solid var(--white);
+    color: var(--white);
+    padding: .9rem 2.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .25s, color .25s;
+    margin-right: 1rem;
+  }
+  .cta-btn:hover { background: var(--white); color: var(--black); }
+  .cta-btn.solid { background: var(--red); border-color: var(--red); }
+  .cta-btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray);
+    padding: 3rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--gray-mid);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: .12em;
+  }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .78rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    opacity: .45;
+    transition: opacity .2s;
+  }
+  .footer-links a:hover { opacity: 1; }
+  .footer-copy {
+    font-size: .78rem;
+    opacity: .3;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: .1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .about-images { height: 50vw; }
+    .programs { padding: 4rem 2rem; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .g-item.tall { grid-row: span 1; }
+    .quote-section { padding: 5rem 2.5rem; }
+    .cta-banner { grid-template-columns: 1fr; padding: 5rem 2rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 2rem; }
+    nav { padding: 1rem 1.5rem; }
+    .hero-left { padding: 0 2rem 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">FORGE</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#start">Start</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left reveal">
+    <span class="section-label">Est. 2024 — Build Your Best</span>
+    <h1 class="hero-title">IRON<br><em>NEVER</em><br>LIES</h1>
+    <p class="hero-sub">Your body is the only machine that gets stronger the more you use it. No shortcuts. No excuses. Just work.</p>
+    <a href="#programs" class="hero-cta">Explore Programs</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-number">1</div>
+    <img class="hero-img-main"
+      src="IMG-20260213-WA0046.jpg"
+      alt="Athlete lifting child overhead, demonstrating functional strength">
+    <div class="hero-overlay"></div>
+    <div class="hero-stat-strip">
+      <div>
+        <div class="stat">300+</div>
+        <div class="stat-label">Athletes Trained</div>
+      </div>
+      <div>
+        <div class="stat">12</div>
+        <div class="stat-label">Programs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Strength</span><span>Discipline</span><span>Mobility</span><span>Endurance</span>
+    <span>Power</span><span>Focus</span><span>Recovery</span><span>Results</span>
+    <span>Strength</span><span>Discipline</span><span>Mobility</span><span>Endurance</span>
+    <span>Power</span><span>Focus</span><span>Recovery</span><span>Results</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-images">
+    <img class="about-img-bg"
+      src="IMG-20260213-WA0052.jpg"
+      alt="Back muscle definition — strength training results">
+    <div class="about-img-overlay"></div>
+    <img class="about-float"
+      src="IMG-20260213-WA0051.jpg"
+      alt="Athletic pose showing flexibility and body control">
+  </div>
+  <div class="about-content reveal">
+    <span class="section-label">Our Philosophy</span>
+    <h2 class="about-title">BODY AS<br><em>WEAPON</em></h2>
+    <p class="about-body">At FORGE, we believe fitness isn't just aesthetic — it's functional. We train for life: to lift your kids overhead, move with grace, and carry strength into every situation. Our approach fuses strength training, mobility work, and athletic movement into one complete system.</p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-text">Strength</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-text">Mobility</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-text">Mastery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="programs-header reveal">
+    <div>
+      <span class="section-label">What We Offer</span>
+      <h2 class="programs-title">FORGE YOUR<br>PATH</h2>
+    </div>
+  </div>
+  <div class="programs-grid reveal">
+    <div class="program-card">
+      <div class="program-num">01</div>
+      <div class="program-icon">🔥</div>
+      <h3 class="program-name">Hypertrophy</h3>
+      <p class="program-desc">Progressive overload meets science. Build dense, powerful muscle tissue through structured volume and precision technique.</p>
+      <span class="card-tag">12 Weeks</span>
+      <div class="card-arrow">→</div>
+    </div>
+    <div class="program-card">
+      <div class="program-num">02</div>
+      <div class="program-icon">⚡</div>
+      <h3 class="program-name">Athletic Power</h3>
+      <p class="program-desc">Train like an athlete. Explosive movement, plyometrics, and functional strength for real-world dominance.</p>
+      <span class="card-tag">8 Weeks</span>
+      <div class="card-arrow">→</div>
+    </div>
+    <div class="program-card">
+      <div class="program-num">03</div>
+      <div class="program-icon">🌊</div>
+      <h3 class="program-name">Mobility & Flow</h3>
+      <p class="program-desc">Move like water. Unlock joint range, eliminate pain patterns, and build the flexibility that amplifies every other lift.</p>
+      <span class="card-tag">6 Weeks</span>
+      <div class="card-arrow">→</div>
+    </div>
+    <div class="program-card">
+      <div class="program-num">04</div>
+      <div class="program-icon">💀</div>
+      <h3 class="program-name">Body Recomp</h3>
+      <p class="program-desc">Simultaneous fat loss and muscle gain. Strategic nutrition timing and metabolic conditioning for a total body transformation.</p>
+      <span class="card-tag">16 Weeks</span>
+      <div class="card-arrow">→</div>
+    </div>
+    <div class="program-card">
+      <div class="program-num">05</div>
+      <div class="program-icon">🏋️</div>
+      <h3 class="program-name">Strength Base</h3>
+      <p class="program-desc">The fundamentals, perfected. Squat, hinge, push, pull — build an unbreakable foundation of raw strength from the ground up.</p>
+      <span class="card-tag">10 Weeks</span>
+      <div class="card-arrow">→</div>
+    </div>
+    <div class="program-card">
+      <div class="program-num">06</div>
+      <div class="program-icon">🧠</div>
+      <h3 class="program-name">Mind & Muscle</h3>
+      <p class="program-desc">1-on-1 coaching with mental performance training. Rewire your psychology for consistency and resilience that lasts a lifetime.</p>
+      <span class="card-tag">Ongoing</span>
+      <div class="card-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <span class="section-label">Results in Motion</span>
+    <h2 class="gallery-title">THE<br>WORK</h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <!-- Hero: dancer/athlete pose -->
+    <div class="g-item tall">
+      <img src="IMG-20260213-WA0051.jpg" alt="Athletic movement and body control">
+      <div class="g-label">Mobility & Flow</div>
+    </div>
+    <!-- Back muscles -->
+    <div class="g-item">
+      <img src="IMG-20260213-WA0052.jpg" alt="Back muscle development">
+      <div class="g-label">Strength Training</div>
+    </div>
+    <!-- Placeholder: warm tone -->
+    <div class="g-item g-placeholder" style="background: #1a1a1a; border: 1px solid #2a2a2a;">
+      <span>YOUR STORY</span>
+    </div>
+    <!-- Overhead lift -->
+    <div class="g-item">
+      <img src="IMG-20260213-WA0046.jpg" alt="Functional strength demonstration" style="object-position: top;">
+      <div class="g-label">Functional Power</div>
+    </div>
+    <!-- Placeholder -->
+    <div class="g-item g-placeholder" style="background: #1e1e1e;">
+      <span style="color: var(--red);">+ YOUR RESULT</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-bg">FORGE</div>
+  <span class="quote-mark">"</span>
+  <p class="quote-text">The body achieves what the mind believes. Every rep is a vote for the person you are becoming.</p>
+  <p class="quote-author">— FORGE Training Philosophy</p>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="start">
+  <div class="reveal">
+    <span class="section-label">Begin Today</span>
+    <h2 class="cta-title">READY TO<br><em>FORGE</em><br>YOURSELF?</h2>
+  </div>
+  <div class="reveal">
+    <p class="cta-body">Stop waiting for the right moment. The right moment is built — not found. Choose a program, commit to the process, and let the results speak for themselves.</p>
+    <a href="#programs" class="cta-btn solid">Start a Program</a>
+    <a href="#about" class="cta-btn">Learn More</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FORGE</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Privacy</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 FORGE Training. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger program cards
+  document.querySelectorAll('.program-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.07}s`;
+  });
+</script>
+</body>
+</html>
