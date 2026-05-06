@@ -1,0 +1,109 @@
+ body{
+    background-image:url('blurred-corporate-office-background.jpg');
+    background-size:cover;
+    background-repeat:no-repeat;
+font-family:arial black ;
+    line-height:20px;
+    text-aling:center;
+    color:white;
+}
+    
+.sdf{
+    background-color:grey;
+    padding:50px;
+    
+    }
+
+    
+    
+    }
+#if{
+    horizontal-align:right;
+    }
+fieldset{
+   
+    background-image:url('20251212_184906.jpg');
+    background-size:33em;
+    background-repeat:no-repeat;
+    color:grey;
+    border-width:10px;
+    width:500px;
+    box-shadow:-14px -14px 13px;
+    border-radius:15px;
+
+    
+    }
+#w{
+    color:white;
+    
+}
+#ss:hover,input:active{
+    color:green;
+    }
+.sdf{
+    padding-left:100px;
+    padding-right:100px;
+     width:500px; 
+    height:300px;
+    border-width:50px;
+    text-shadow:1px 1px;
+    box-shadow:-7px -7px 11px;
+    overflow:scroll;
+    border-radius:50px;
+    }
+ul{
+    list-style:inside;
+    }
+table{
+    background-image:url('financial-concepts-financial-numbers-tables-and-calculators-photo.jpg');
+    width:50px;
+    border:solid;
+    empty-cells:hide;
+    color:black;
+    
+    
+    }
+td,th{
+    border:solid;
+    
+    }
+#inp,button,input{
+    box-shadow:-5px -5px 5px;
+    border-radius:15px;
+    background-color:grey;
+    margin-left:20%;
+    margin-right:100%;
+    
+    
+    }
+#name{
+    float:left;
+    }
+
+  
+    
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
