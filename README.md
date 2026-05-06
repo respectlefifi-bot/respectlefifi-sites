@@ -82,7 +82,7 @@ The shared CSS file powering both forms.
 
 ## Connect
 - X (Twitter): [@piuslefifi](https://twitter.com/piuslefifi)
-- GitHub: [github.com/piuslefifi](https://github.com/piuslefifi)
+- GitHub: [github.com/piuslefifi](https://github.com/respectlefifi-bot/respectlefifi-sites)
 - Based in: Lesotho 🇱🇸
 
 ---
